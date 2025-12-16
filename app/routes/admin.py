@@ -8,11 +8,6 @@ from app.core.scheduler import generate_monthly_rents
 
 admin_router = APIRouter()
 
-def fix_id(doc):
-    if doc:
-        doc["_id"] = str(doc["_id"])
-    return doc
-
 
 @admin_router.get("/tenants")
 async def get_tenants():

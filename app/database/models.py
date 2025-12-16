@@ -4,6 +4,11 @@ from pydantic import BaseModel, Field, EmailStr, BeforeValidator
 
 PyObjectId = Annotated[str, BeforeValidator(str)]
 
+def fix_id(doc):
+    if doc:
+        doc["_id"] = str(doc["_id"])
+    return doc
+
 class MongoBaseModel(BaseModel):
     id: Optional[PyObjectId] = Field(alias="_id", default=None)
 

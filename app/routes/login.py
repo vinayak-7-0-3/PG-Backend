@@ -40,23 +40,23 @@ async def login_admin(form_data: LoginRequest):
 
 from .models.login import UserLoginRequest, Token # Import the new model
 
-@login_router.post("/login", response_model=Token)
-async def login_user(form_data: UserLoginRequest):
+@login_router.post("/login")
+async def login_user(form_data: LoginRequest):
 
-    user_record = await mongo.db[COLLECTIONS['users']].find_one(
-        {"email": form_data.email}
+    user_record = await mongo.db[COLLECTIONS['tenants']].find_one(
+        {"email": form_data.username}
     )
 
-    if not user_record or not verify_password(form_data.password, user_record['password_hash']):
+    if not user_record:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    access_token = create_access_token(
-        data={"sub": user_record['email']}, 
-        expires_delta=timedelta(minutes=30)
-    )
-
-    return {"access_token": access_token, "token_type": "bearer"}
+    return {
+            "status": "success",
+            "role": "user",
+            "user_id": str(user_record["_id"]),
+            "name": user_record["full_name"]
+        }

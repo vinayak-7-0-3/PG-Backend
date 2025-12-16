@@ -8,6 +8,7 @@ from apscheduler.triggers.cron import CronTrigger
 
 from .routes.login import login_router
 from .routes.admin import admin_router
+from .routes.user import user_router
 from .database.connections import mongo
 
 from app.core.scheduler import generate_monthly_rents
@@ -50,6 +51,7 @@ api_server.add_middleware(
 )
 api_server.include_router(login_router)
 api_server.include_router(admin_router)
+api_server.include_router(user_router)
 
 
 if __name__ == '__main__':
