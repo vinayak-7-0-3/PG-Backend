@@ -6,9 +6,9 @@ from app.database.connections import mongo, COLLECTIONS
 from app.core.login import verify_password, create_access_token
 from .models.login import Token, LoginRequest
 
-router = APIRouter()
+login_router = APIRouter()
 
-@router.post("/loginadmin", response_model=Token)
+@login_router.post("/loginadmin", response_model=Token)
 async def login_admin(form_data: LoginRequest):
 
     if (form_data.username == Config.ADMIN_EMAIL and 
@@ -40,7 +40,7 @@ async def login_admin(form_data: LoginRequest):
 
 from .models.login import UserLoginRequest, Token # Import the new model
 
-@router.post("/login", response_model=Token)
+@login_router.post("/login", response_model=Token)
 async def login_user(form_data: UserLoginRequest):
 
     user_record = await mongo.db[COLLECTIONS['users']].find_one(

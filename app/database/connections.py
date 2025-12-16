@@ -8,7 +8,8 @@ COLLECTIONS = {
     'tenants': 'tenants',
     'admins': 'admins',
     'rooms': 'rooms',
-    'complaints': 'complaints'
+    'complaints': 'complaints',
+    'rents': 'rents'
 }
 
 class Database:
