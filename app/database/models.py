@@ -29,6 +29,7 @@ class Room(MongoBaseModel):
 class Tenant(MongoBaseModel):
     full_name: str
     email: EmailStr
+    password_hash: str
     phone: str
     permanent_address: str
     room_id: Optional[PyObjectId] = None 

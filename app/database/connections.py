@@ -1,6 +1,7 @@
 from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
+from pymongo import ASCENDING, DESCENDING
 
-from app import Config
+from app import Config, LOGGER
 
 # easy references
 COLLECTIONS = {
@@ -28,7 +29,51 @@ class Database:
             self.client.close()
 
     async def _create_indexes(self):
-        await self.db[COLLECTIONS['tenants']].create_index([("tenant_id", 1)])
+        LOGGER.debug("Creating indexes...")
+
+        await self.db[COLLECTIONS['admins']].create_index(
+            [("email", ASCENDING)], unique=True
+        )
+        await self.db[COLLECTIONS['admins']].create_index(
+            [("username", ASCENDING)], unique=True
+        )
+
+        await self.db[COLLECTIONS['tenants']].create_index(
+            [("email", ASCENDING)], unique=True
+        )
+        await self.db[COLLECTIONS['tenants']].create_index(
+            [("phone", ASCENDING)], unique=True
+        )
+
+        await self.db[COLLECTIONS['tenants']].create_index(
+            [("room_id", ASCENDING)]
+        )
+
+        await self.db[COLLECTIONS['tenants']].create_index(
+            [("tenant_id", ASCENDING)]
+        )
+
+        await self.db[COLLECTIONS['rooms']].create_index(
+            [("room_number", ASCENDING)], unique=True
+        )
+
+        await self.db[COLLECTIONS['rooms']].create_index(
+            [("floor", ASCENDING), ("is_occupied", ASCENDING)]
+        )
+
+        await self.db[COLLECTIONS['complaints']].create_index(
+            [("status", ASCENDING)]
+        )
+
+        await self.db[COLLECTIONS['complaints']].create_index(
+            [("tenant_id", ASCENDING)]
+        )
+
+        await self.db[COLLECTIONS['complaints']].create_index(
+            [("created_at", DESCENDING)]
+        )
+
+        LOGGER.debug("Indexes created successfully.")
 
 
 mongo = Database()
