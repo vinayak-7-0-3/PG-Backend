@@ -1,0 +1,5 @@
+motor
+python-dotenv
+fastapi[standard]
+pydantic
+uvicorn
